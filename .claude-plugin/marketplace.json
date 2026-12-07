@@ -1,0 +1,11 @@
+{
+  "name": "agent-forge",
+  "owner": { "name": "kannandreams" },
+  "plugins": [
+    {
+      "name": "task-pane",
+      "source": "./mods/task-pane",
+      "description": "A pane beside the chat showing the agent's task list, ticking items off as they complete"
+    }
+  ]
+}

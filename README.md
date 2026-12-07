@@ -89,6 +89,26 @@ acceptance criteria.
 The [capabilities index](docs/capabilities_index.md) groups skills with the
 workflows, templates, and tools that support them.
 
+## Claude Code Mods
+
+Mods change Claude Code's own interface. This repository is a Claude Code
+plugin marketplace for them.
+
+- [task-pane](mods/task-pane/README.md): a pane beside the chat that shows the
+  agent's task list and ticks items off as they complete.
+
+Install a mod at the prompt of a Claude Code session:
+
+```text
+/plugin install task-pane --marketplace kannandreams/agent-forge
+```
+
+Or from a shell:
+
+```bash
+claude plugin install task-pane --marketplace kannandreams/agent-forge
+```
+
 ## Other Capabilities
 
 - [Workflows](workflows/) compose skills into repeatable sequences.
