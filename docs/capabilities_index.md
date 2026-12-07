@@ -79,3 +79,8 @@ Example:
 For lightweight planning, use `skills/github/backlog-creation/SKILL.md` and `workflows/backlog_creation_workflow.md`.
 For release tasks, use `skills/release/release-management/SKILL.md` and `workflows/release_workflow.md`.
 ```
+
+## Claude Code Mods
+
+- `mods/task-pane/`
+- `.claude-plugin/marketplace.json`

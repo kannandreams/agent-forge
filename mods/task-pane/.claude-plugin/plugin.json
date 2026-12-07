@@ -1,0 +1,7 @@
+{
+  "name": "task-pane",
+  "version": "0.1.0",
+  "description": "A pane beside the chat showing the agent's task list, ticking items off as they complete",
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}
