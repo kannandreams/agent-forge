@@ -94,27 +94,46 @@ claude --plugin-dir /path/to/agent-forge/mods/ctx-filter
 
 ### Use It Without the Marketplace
 
-The mod is a self-contained folder: `mods/ctx-filter/`. Copy it anywhere, for
-example to `~/claude-mods/ctx-filter`, then load it one of two ways.
+The mod is a self-contained folder, `mods/ctx-filter/`. Copy the whole folder
+into a skills folder and Claude Code loads it, with no install command and no
+settings.
 
-For one session:
+1. Get the folder, from the repository ZIP on GitHub or with git:
 
-```bash
-claude --plugin-dir ~/claude-mods/ctx-filter
-```
+   ```bash
+   git clone --depth 1 https://github.com/kannandreams/agent-forge /tmp/agent-forge
+   ```
 
-For every session, add the folder to the `env` block of
-`~/.claude/settings.json`. Separate several folders with `:` (`;` on Windows):
+2. Copy it to a skills folder. The folder name must be `ctx-filter`.
 
-```json
-{
-  "env": { "CLAUDE_CODE_PLUGIN_DIRS": "~/claude-mods/ctx-filter" }
-}
-```
+   | For | Copy to |
+   | --- | --- |
+   | Every project | `~/.claude/skills/ctx-filter/` |
+   | One project, shared through git | `<project>/.claude/skills/ctx-filter/` |
 
-A copied folder does not update itself. Copy it again to get a newer version.
-The folder needs `bash`, `awk`, and `grep` on the machine; `git` is used to find
-the repository root when present.
+   ```bash
+   cp -R /tmp/agent-forge/mods/ctx-filter ~/.claude/skills/ctx-filter
+   ```
+
+   A project's folder loads once the workspace is trusted, from the trust
+   dialog Claude Code shows when the project is first opened.
+
+3. Start Claude Code, or run `/reload-plugins` in an open session.
+   `claude plugin list` shows `ctx-filter@skills-dir` as loaded.
+
+Turn it off with `claude plugin disable ctx-filter@skills-dir` or in `/plugin`,
+and back on with `claude plugin enable ctx-filter@skills-dir`. Delete the folder
+to remove it.
+
+A copied folder does not update itself: copy it again for a newer version. The
+mod needs `bash`, `awk`, and `grep`; `git` is used to find the repository root
+when present.
+
+To try it for one session without copying it anywhere, use
+`claude --plugin-dir /path/to/ctx-filter`. To load it from a fixed path in every
+session, name the folder in `CLAUDE_CODE_PLUGIN_DIRS` in the `env` block of
+`~/.claude/settings.json`, separating several folders with `:` (`;` on
+Windows).
 
 ### Set Up the Project
 
