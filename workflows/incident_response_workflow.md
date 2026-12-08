@@ -12,6 +12,7 @@ Coordinate an incident response path from detection to follow-up.
 4. Decide whether mitigation, rollback, or escalation is required.
 5. Record the timeline and key actions.
 6. Create follow-up items for investigation and prevention.
+7. Once stable, use the postmortem skill to write the incident review.
 
 ## Rules
 

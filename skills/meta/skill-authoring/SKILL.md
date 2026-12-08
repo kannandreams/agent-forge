@@ -35,6 +35,7 @@ Do not use it for workflows, which sequence several skills. Those live in
 - a `description` that states what the skill does and when to use it
 - a boundary naming the closest neighbouring skill
 - index entries in `README.md` and `docs/capabilities_index.md`
+- a `cases.md` of replay cases beside the `SKILL.md`
 - a `CHANGELOG.md` entry under `Unreleased`
 
 ## Rules
@@ -68,9 +69,10 @@ Do not use it for workflows, which sequence several skills. Those live in
 4. Write the rules from the observed mistakes.
 5. Write acceptance criteria a reviewer can answer yes or no.
 6. Add the index entries and the changelog line.
-7. Run `just check`.
-8. Replay one of the original situations with the skill installed and confirm
-   the agent loads it and avoids the original mistake.
+7. Write `cases.md`: three prompts that should load the skill, one that
+   belongs to the neighbour. Use the original situations where possible.
+8. Run `just check`.
+9. Replay the cases with the skill installed and confirm each expected result.
 
 ## Review Checklist
 
@@ -91,4 +93,4 @@ The skill is acceptable when it:
 - names its nearest neighbouring skill and the boundary between them
 - has no rule an agent would follow without being told
 - lists only the tools its workflow uses
-- was replayed against at least one real situation
+- has a `cases.md` whose cases were replayed and passed
