@@ -1,11 +1,18 @@
 {
   "name": "agent-forge",
-  "owner": { "name": "kannandreams" },
+  "owner": {
+    "name": "kannandreams"
+  },
   "plugins": [
     {
       "name": "task-pane",
       "source": "./mods/task-pane",
       "description": "A pane beside the chat showing the agent's task list, ticking items off as they complete"
+    },
+    {
+      "name": "ctx-filter",
+      "source": "./mods/ctx-filter",
+      "description": "Runs noisy test commands through a filter: Claude reads a short summary with the error lines, and the full output is saved to a log it can open"
     }
   ]
 }
