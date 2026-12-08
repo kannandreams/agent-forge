@@ -1,7 +1,7 @@
 ---
 name: cli-first-tool-design
-version: 1.0.0
-description: Design an engineering tool to prove its core workflow through a command-line interface before adding richer interfaces.
+version: 1.1.0
+description: Design a new engineering tool so its core workflow is proven as a deterministic command-line interface before any UI or service is added. Use when starting a developer tool, deciding its first commands, or resisting an early dashboard.
 triggers:
   - "design a cli"
   - "cli-first"
@@ -17,7 +17,7 @@ allowed-tools: [Read, Write]
 Design an engineering tool to prove its core workflow through a command-line
 interface before adding richer interfaces.
 
-Do NOT use this for API design, UI design, or non-CLI interfaces — this skill
+Do NOT use this for API design, UI design, or non-CLI interfaces. This skill
 is specifically about validating a tool's behavior through deterministic,
 batch-oriented command-line execution.
 

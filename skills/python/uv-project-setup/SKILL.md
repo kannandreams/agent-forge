@@ -1,14 +1,14 @@
 ---
 name: uv-project-setup
-version: 1.1.0
-description: Set up a Python project with uv in a consistent, modern, and reproducible way.
+version: 1.2.0
+description: Set up or migrate a Python project to uv, with every install, run, and CI step going through uv. Use when creating a Python project, replacing pip or poetry with uv, or a command uses bare pip.
 triggers:
   - "set up python project"
   - "uv setup"
   - "init project with uv"
   - "install uv project"
   - "create python project"
-allowed-tools: [Read, Bash]
+allowed-tools: [Read, Write, Edit, Bash]
 ---
 
 # uv Project Setup Skill
@@ -20,7 +20,7 @@ way.
 
 Do NOT use this for Docker setup, CI configuration, or non-Python projects.
 This skill is specifically for initializing a Python project with the `uv`
-package manager — environment, dependencies, and basic layout only.
+package manager: environment, dependencies, and basic layout only.
 
 ## Inputs
 

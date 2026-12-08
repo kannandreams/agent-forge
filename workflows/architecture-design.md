@@ -14,7 +14,7 @@ system, or designing a CLI-first tool.
    output artifacts from any existing systems the design must consume.
 2. Use the service-design skill to define the service boundary, interface,
    data flow, and operational concerns.
-3. Use the cli-first-tool-design skill if the design includes a CLI surface —
+3. Use the cli-first-tool-design skill if the design includes a CLI surface:
    validate the batch workflow before adding richer interfaces.
 4. Use the architecture template to standardize the design output into a
    consistent format.
@@ -23,7 +23,7 @@ system, or designing a CLI-first tool.
 ## Rules
 
 - Start from artifacts and boundaries, not from implementation choices.
-- Keep the service boundary narrow — add new capabilities later.
+- Keep the service boundary narrow: add new capabilities later.
 - Prove the core data flow before committing to interface details.
 - Surface operational concerns (scaling, reliability, monitoring) before
   implementation begins.

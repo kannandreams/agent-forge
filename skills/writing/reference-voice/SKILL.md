@@ -1,7 +1,7 @@
 ---
 name: reference-voice
-version: 1.0.0
-description: Write documentation, release notes and UI copy in reference voice, stating the fact and stopping rather than arguing for it.
+version: 1.1.0
+description: Write or edit documentation, READMEs, release notes, skill files, and UI strings in reference voice, which states the fact and stops and uses no em dashes. Use when writing or reviewing any prose a reader will treat as reference.
 triggers:
   - "write documentation"
   - "write a blog post"

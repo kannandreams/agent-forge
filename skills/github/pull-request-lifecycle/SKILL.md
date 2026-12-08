@@ -1,7 +1,7 @@
 ---
 name: pull-request-lifecycle
-version: 1.0.0
-description: Take a change from working tree to merged pull request without stranding work, sweeping in stray files, or crediting the wrong author.
+version: 1.1.0
+description: Take a change from working tree to merged pull request. Branch, stage files by name, commit, open the PR, wait for checks, merge, and sync. Use when asked to commit and push, open or raise a PR, or merge and ship a finished change.
 triggers:
   - "open a pull request"
   - "raise a PR"
@@ -19,7 +19,7 @@ Use it when a change is ready to leave the working tree: branch, commit, push,
 open a pull request, merge it, and return the local checkout to the trunk.
 
 Do not use it to judge whether the change is correct. That is
-`skills/github/code-review/SKILL.md`. Do not use it to tag or publish a release.
+`skills/github/change-review/SKILL.md`. Do not use it to tag or publish a release.
 That is `skills/release/release-management/SKILL.md`, which has a gate of its
 own.
 

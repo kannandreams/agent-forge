@@ -1,7 +1,7 @@
 ---
 name: project-milestone
-version: 1.0.0
-description: Plan and structure a project milestone into an executable set of work items with clear ownership, dependencies, and acceptance criteria.
+version: 1.1.0
+description: Plan a multi-workstream milestone with scope, ownership, dependencies, risks, and checkable acceptance criteria. Use when a team milestone or project phase must be turned into tracked, owned work.
 triggers:
   - "plan a milestone"
   - "milestone planning"
@@ -20,8 +20,8 @@ an executable set of work items with clear ownership, dependencies, and
 acceptance criteria. Use this when a milestone needs to be translated into
 concrete work that can be scheduled, tracked, and completed.
 
-Do NOT use this for lightweight backlogs — `backlog-creation` handles that.
-Do NOT use this for single-issue breakdowns — `issue-breakdown` handles that.
+Do NOT use this for lightweight backlogs. `backlog-creation` handles that.
+Do NOT use this for single-issue breakdowns. `issue-breakdown` handles that.
 This skill is for multi-work-stream milestones that span a team.
 
 ## Inputs

@@ -40,7 +40,7 @@ acceptance criteria.
 
 - [backlog-creation](skills/github/backlog-creation/SKILL.md): turn a goal or
   feature idea into an actionable backlog.
-- [code-review](skills/github/code-review/SKILL.md): review a change for
+- [change-review](skills/github/change-review/SKILL.md): review a change for
   correctness, clarity, maintainability, and risk.
 - [commit-conventions](skills/github/commit-conventions/SKILL.md): write a
   Conventional Commit message whose type matches the change.
@@ -76,7 +76,7 @@ acceptance criteria.
 
 ### Security
 
-- [security-review](skills/security/security-review/SKILL.md): review code,
+- [appsec-review](skills/security/appsec-review/SKILL.md): review code,
   configuration, and infrastructure for security risks.
 
 ### Testing
@@ -145,11 +145,11 @@ tuff init
 Install a skill by its name:
 
 ```bash
-tuff add skill https://github.com/kannandreams/agent-forge code-review \
+tuff add skill https://github.com/kannandreams/agent-forge change-review \
   --agent open-agents
 ```
 
-Replace `code-review` with any name from the skill index. The `open-agents`
+Replace `change-review` with any name from the skill index. The `open-agents`
 adapter writes to `.agents/skills/`. Tuff also provides harness-specific
 adapters.
 
@@ -160,9 +160,9 @@ Review and apply an update with:
 
 ```bash
 tuff outdated
-tuff diff code-review --upstream
-tuff update code-review --check
-tuff update code-review
+tuff diff change-review --upstream
+tuff update change-review --check
+tuff update change-review
 tuff check
 ```
 

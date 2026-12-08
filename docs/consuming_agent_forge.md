@@ -11,7 +11,7 @@ From the consuming repository:
 
 ```bash
 tuff init
-tuff add skill https://github.com/kannandreams/agent-forge code-review \
+tuff add skill https://github.com/kannandreams/agent-forge change-review \
   --agent open-agents
 ```
 
@@ -29,14 +29,14 @@ Inspect upstream state before applying an update:
 
 ```bash
 tuff outdated
-tuff diff code-review --upstream
-tuff update code-review --check
+tuff diff change-review --upstream
+tuff update change-review --check
 ```
 
 Apply the reviewed update and validate all tracked capabilities:
 
 ```bash
-tuff update code-review
+tuff update change-review
 tuff check
 ```
 

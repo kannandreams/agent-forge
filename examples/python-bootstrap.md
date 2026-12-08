@@ -55,9 +55,9 @@ shipctl = "shipctl.cli:main"
 Apply the test-strategy skill:
 
 **Risk profile:**
-- Package creation (medium risk — wrong artifact ships)
-- Release validation (high risk — broken release)
-- CLI interface (low risk — arg parsing won't corrupt data)
+- Package creation (medium risk: wrong artifact ships)
+- Release validation (high risk: broken release)
+- CLI interface (low risk: arg parsing won't corrupt data)
 
 **Test layers:**
 - Unit tests for packaging logic
@@ -97,10 +97,10 @@ A fully bootstrapped Python project:
 
 ## Skills Used
 
-- `uv-project-setup` — project initialization and dependency management
-- `packaging-standards` — file layout validation and baseline
-- `test-strategy` — risk-based test prioritization
+- `uv-project-setup`: project initialization and dependency management
+- `packaging-standards`: file layout validation and baseline
+- `test-strategy`: risk-based test prioritization
 
 ## Tools Used
 
-- `tools/project/scaffold.sh` — project skeleton generation
+- `tools/project/scaffold.sh`: project skeleton generation

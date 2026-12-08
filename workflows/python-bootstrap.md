@@ -10,19 +10,19 @@ one up to the recommended baseline.
 
 ## Sequence
 
-1. Use the uv-project-setup skill to initialize the project —
+1. Use the uv-project-setup skill to initialize the project:
    `pyproject.toml`, Python version, and dependency management.
 2. Use the packaging-standards skill to validate the file layout, dependency
    separation, and entry points.
 3. Use the test-strategy skill to define what to test, at what level, and
    with what priority for the initial project scope.
-4. Verify the setup with a minimal passing test — confirm the project is
+4. Verify the setup with a minimal passing test: confirm the project is
    buildable and testable.
 5. Document the developer commands in the project README.
 
 ## Rules
 
-- Start minimal — add tools only when they solve a current problem.
+- Start minimal: add tools only when they solve a current problem.
 - Prefer `src/` layout for packaged projects, flat layout for simple
   applications.
 - Keep runtime and development dependencies explicitly separated.

@@ -1,7 +1,7 @@
 ---
 name: just-command-orchestration
-version: 1.0.0
-description: Design a Justfile that centralizes project command wrappers and execution orchestration without hiding business logic.
+version: 1.1.0
+description: Design a Justfile as the one entry point for a project's setup, check, test, build, and release commands without moving logic into it. Use when adding a Justfile, consolidating commands scattered across README, CI, and scripts, or choosing recipe names.
 triggers:
   - "add justfile"
   - "just command wrappers"

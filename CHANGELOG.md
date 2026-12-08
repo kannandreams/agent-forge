@@ -29,6 +29,23 @@
 
 ### Changed
 
+- **Breaking:** `code-review` is now `change-review` and `security-review` is
+  now `appsec-review`. Claude Code ships built-in commands with the old names,
+  and an installed skill and a built-in with one name shadow each other.
+  Consumers installed through Tuff remove the old name and add the new one.
+- Every skill `description` now states what the skill does and when to use it.
+  Agents choose a skill from `name` and `description` alone, so phrasings kept
+  only in `triggers` did not load it. Minor versions bumped.
+- `change-review`, `test-strategy`, and `incident-response` rewritten (2.0.0)
+  with a severity scale and finding format, a risk-to-layer table, and SEV
+  levels with a status update format and a rollback-first rule.
+- `allowed-tools` now matches each workflow: `debugging` can edit, and
+  `release-management`, `change-review`, `appsec-review`, `issue-breakdown`,
+  and `ci-cd-pipeline` can run commands.
+- Repository prose has no em dashes, as `reference-voice` requires, and
+  `check_markdown_quality.sh` now fails on one.
+- `check_skill_schema.sh` now fails when a skill's `name` differs from its
+  directory, or an unquoted `description` contains `: `, which is invalid YAML.
 - `release_workflow` now stops for an explicit go-ahead before releasing, as
   `release-management` requires, and lists its expected result.
 - `examples/README.md` lists every example.
@@ -66,7 +83,7 @@
   github, incident, python, release, security, testing) with YAML frontmatter,
   triggers, and `allowed-tools`.
 - 3 lifecycle skills: `ci-cd-pipeline`, `security-review`, `debugging`.
-- `npx skills add` compatibility — all skills structured as
+- `npx skills add` compatibility: all skills structured as
   `skills/<domain>/<name>/SKILL.md` directories.
 - `version` and `triggers` frontmatter fields on all skills.
 - `## When to invoke this skill` section with anti-trigger guidance on all

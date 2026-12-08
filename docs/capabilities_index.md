@@ -21,8 +21,8 @@
 
 ## Quality
 
-- `skills/github/code-review/SKILL.md`
-- `skills/security/security-review/SKILL.md`
+- `skills/github/change-review/SKILL.md`
+- `skills/security/appsec-review/SKILL.md`
 - `skills/testing/test-strategy/SKILL.md`
 - `workflows/code_review_workflow.md`
 

@@ -1,7 +1,7 @@
 ---
 name: artifact-driven-integration
-version: 1.0.0
-description: Integrate with an existing system by consuming its stable artifacts instead of coupling directly to internal runtime behavior.
+version: 1.1.0
+description: Integrate with an existing system by reading its stable generated artifacts (files, schemas, exports) instead of calling its internals. Use when a tool must consume another system's output, such as build manifests, generated schemas, or exported reports.
 triggers:
   - "integrate with existing system"
   - "consume artifacts"
@@ -17,7 +17,7 @@ allowed-tools: [Read, Write]
 Integrate with an existing system by consuming its stable artifacts instead of
 coupling directly to internal runtime behavior.
 
-Do NOT use this for live API integration or runtime coupling — this skill is
+Do NOT use this for live API integration or runtime coupling. This skill is
 about offline artifact consumption (generated files, schemas, static exports),
 not real-time service calls or message passing.
 
