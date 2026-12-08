@@ -1,4 +1,4 @@
 {
-  "description": "ctx-filter: summarise noisy command output before Claude reads it",
-  "modules": ["./register.js"]
+  "description": "ctx-filter: summarise noisy command output before Claude reads it, and show the savings in a pane",
+  "modules": ["./register.tsx"]
 }

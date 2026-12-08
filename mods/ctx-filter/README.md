@@ -21,7 +21,7 @@ Requires Claude Code v2.1.287 or later.
 | Output of 60 lines or fewer | Everything, unchanged |
 | Passed | One line (`command passed, exit 0, N lines`) and the last 5 lines |
 | Failed | The error lines with 3 lines before and 2 after each, the first 3 lines, the last 20, and the log path |
-| Failed the same way as the last run | Up to 400 lines, because the short summary probably missed the cause |
+| Failed the same way as the last run | The error lines with 25 lines before and 15 after, up to 400 lines, because the short summary probably missed the cause. With no error lines, the first and last 200 |
 
 A failure summary starts like this:
 
@@ -92,6 +92,30 @@ To try it for one session without installing anything:
 claude --plugin-dir /path/to/agent-forge/mods/ctx-filter
 ```
 
+### Use It Without the Marketplace
+
+The mod is a self-contained folder: `mods/ctx-filter/`. Copy it anywhere, for
+example to `~/claude-mods/ctx-filter`, then load it one of two ways.
+
+For one session:
+
+```bash
+claude --plugin-dir ~/claude-mods/ctx-filter
+```
+
+For every session, add the folder to the `env` block of
+`~/.claude/settings.json`. Separate several folders with `:` (`;` on Windows):
+
+```json
+{
+  "env": { "CLAUDE_CODE_PLUGIN_DIRS": "~/claude-mods/ctx-filter" }
+}
+```
+
+A copied folder does not update itself. Copy it again to get a newer version.
+The folder needs `bash`, `awk`, and `grep` on the machine; `git` is used to find
+the repository root when present.
+
 ### Set Up the Project
 
 1. Add the log folder to `.gitignore`:
@@ -137,6 +161,40 @@ others in [`bin/ctx-filter`](bin/ctx-filter)).
 
 ## See What It Saved
 
+### In Claude Code
+
+`/ctx-filter` opens a pane beside the chat. It opens by itself after the first
+filtered command of a session. For each run it shows:
+
+- the tokens kept out of Claude's context, for the session and for that run
+- the full output's lines and tokens against what Claude read, as two bars
+- the first lines of each: the full output, then what Claude read
+- a history of recent runs, with lines before and after
+
+The status line keeps the session total. **Clear** resets the pane.
+
+Token counts are estimates: characters divided by four. "Full output" is
+everything the command printed. Claude Code shortens very long Bash output on
+its own, so for a run of many thousands of lines the saving against Claude
+Code with no mod is smaller than the pane shows. For a run of a few hundred
+lines the two agree.
+
+### Demo
+
+[`dev/demo/Makefile`](dev/demo/Makefile) is a fake test suite with long output.
+In a session with the mod loaded, ask Claude to run:
+
+```bash
+cd mods/ctx-filter/dev/demo && make test           # 2,000 lines, one failure
+cd mods/ctx-filter/dev/demo && make test FAIL=0    # 2,000 lines, all passing
+cd mods/ctx-filter/dev/demo && CTX_RAW=1 make test # unfiltered, for contrast
+```
+
+The first run opens the pane: about 2,000 lines of output become about 25
+that Claude reads, with the failing assertion among them.
+
+### From a shell
+
 Run from the repository:
 
 ```bash
@@ -148,18 +206,24 @@ Claude was shown, and the share kept out of its context.
 
 ## How It Works
 
-1. [`hooks/register.js`](hooks/register.js) hooks every Bash call Claude makes.
+1. [`hooks/register.tsx`](hooks/register.tsx) hooks every Bash call Claude makes.
 2. [`hooks/rewrite.js`](hooks/rewrite.js) decides whether the command is a
    noisy one. If it is not, the call runs untouched.
 3. If it is, the command is rewritten so its output goes to a new log file,
    and [`bin/ctx-filter`](bin/ctx-filter) prints the summary and exits with the
    command's own exit code.
-4. If the log file cannot be created, the original command runs unfiltered.
+4. After the command, the hook measures the log against the summary for the
+   savings pane, using [`hooks/measure.js`](hooks/measure.js). A failure there
+   leaves the command's result unchanged.
+5. If the log file cannot be created, the original command runs unfiltered.
    If the hook itself fails, Claude Code skips it and the command runs
    unfiltered too.
 
 ## Limitations
 
+- In auto mode, the permission check reviews a command before the mod rewrites
+  it, so it asks Claude to send the rewritten command again. The second call
+  runs and is measured as usual; each filtered command takes two tool calls.
 - A command that only mentions a runner (`echo run pytest later`) is wrapped
   as well. It is harmless: short output is shown in full.
 - Interactive commands that wait for input are not detected unless they match
@@ -171,7 +235,10 @@ Claude was shown, and the share kept out of its context.
 
 ```bash
 node mods/ctx-filter/dev/rewrite.test.mjs   # tests for the command rules
+node mods/ctx-filter/dev/measure.test.mjs   # tests for reading summaries
 claude plugin validate mods/ctx-filter      # mod checks
+claude plugin test mods/ctx-filter          # pane tests against the engine
+claude --plugin-dir mods/ctx-filter         # a session with this copy loaded
 ```
 
 Run both from the `agent-forge` root.

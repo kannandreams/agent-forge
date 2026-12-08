@@ -13,3 +13,9 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+
+# Claude Code writes these when it loads a mod from disk.
+mods/*/.claude-plugin/types/
+
+# ctx-filter full-output logs
+.claude/logs/

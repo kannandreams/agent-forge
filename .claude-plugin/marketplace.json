@@ -12,7 +12,7 @@
     {
       "name": "ctx-filter",
       "source": "./mods/ctx-filter",
-      "description": "Runs noisy test commands through a filter: Claude reads a short summary with the error lines, and the full output is saved to a log it can open"
+      "description": "Runs noisy test commands through a filter: Claude reads a short summary with the error lines, the full output is saved to a log it can open, and /ctx-filter shows the context saved"
     }
   ]
 }

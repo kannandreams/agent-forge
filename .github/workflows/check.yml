@@ -18,5 +18,7 @@ jobs:
       - name: Repository checks
         run: tools/quality/check_all.sh
 
-      - name: ctx-filter command rules
-        run: node mods/ctx-filter/dev/rewrite.test.mjs
+      - name: ctx-filter command rules and summary parsing
+        run: |
+          node mods/ctx-filter/dev/rewrite.test.mjs
+          node mods/ctx-filter/dev/measure.test.mjs

@@ -19,6 +19,7 @@ check-shell:
 
 check-mods:
     node mods/ctx-filter/dev/rewrite.test.mjs
+    node mods/ctx-filter/dev/measure.test.mjs
 
 install-hooks:
     hooks/install.sh
