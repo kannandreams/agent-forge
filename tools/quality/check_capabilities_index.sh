@@ -19,6 +19,7 @@ while IFS= read -r skill_file; do
   fi
 done < <(find skills -path '*/SKILL.md' | sort)
 
+# shellcheck disable=SC2016 # backticks are literal regex characters
 listed_paths="$(grep -Eo 'skills/[^`) ]+/[^`) ]+/SKILL.md' "$index_file" || true)"
 
 while IFS= read -r listed_path; do

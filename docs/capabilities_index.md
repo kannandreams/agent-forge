@@ -29,6 +29,7 @@
 ## Delivery
 
 - `skills/github/pull-request-lifecycle/SKILL.md`
+- `skills/github/commit-conventions/SKILL.md`
 - `skills/release/release-management/SKILL.md`
 - `skills/ci-cd/ci-cd-pipeline/SKILL.md`
 - `workflows/release_workflow.md`
@@ -58,6 +59,11 @@
 ## Writing
 
 - `skills/writing/reference-voice/SKILL.md`
+
+## Authoring
+
+- `skills/meta/skill-authoring/SKILL.md`
+- `templates/skill_template.md`
 
 ## Python
 

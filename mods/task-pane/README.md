@@ -7,7 +7,7 @@ list, and ticks items off as the agent completes them.
   `TodoWrite` tool, so it works with any project and any Claude Code setup.
 - Shows progress (`3/7 done` and a bar), the task in progress with its
   "active" wording, and completed tasks struck through with a tick.
-- Opens by itself when the agent creates its first task; `/tasks` opens it
+- Opens by itself when the agent creates its first task; `/task-pane` opens it
   any time. The list is kept with the conversation, so a resumed session
   shows it again.
 

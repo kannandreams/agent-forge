@@ -4,6 +4,12 @@
 
 ### Added
 
+- `skill-authoring` skill and `templates/skill_template.md` for writing skills
+  that trigger on their `description` and encode non-obvious rules.
+- `commit-conventions` skill, promoted from the commit type notes in
+  `TODO.md`. It matches the types `hooks/commit-msg` enforces.
+- GitHub Actions workflow running `tools/quality/check_all.sh` and the
+  ctx-filter tests on every pull request, and a `just check-mods` recipe.
 - `just-command-orchestration` skill for centralizing project command wrappers
   and execution orchestration in a `Justfile`.
 - `cloudflare-pages-web-analytics-status` skill for interpreting Cloudflare
@@ -23,6 +29,10 @@
 
 ### Changed
 
+- `release_workflow` now stops for an explicit go-ahead before releasing, as
+  `release-management` requires, and lists its expected result.
+- `examples/README.md` lists every example.
+
 - `release-management` now separates authorization to merge from authorization
   to release, and requires an explicit go-ahead before tagging or publishing.
 - `uv-project-setup` now rules out bare `pip` for every Python step, locally and
@@ -35,6 +45,18 @@
 - The repository-specific Node/npm `agent-forge` CLI, its package metadata,
   fixtures, documentation, and Node-only quality check. Tuff now provides the
   supported skill installation and update lifecycle.
+
+### Fixed
+
+- `tools/project/scaffold.sh` put pytest in an optional extra that `uv sync`
+  does not install, so the printed `uv run pytest` step failed. It now uses a
+  `dev` dependency group and writes the chosen license into `pyproject.toml`.
+- `tools/release/changelog.sh` dropped `test`, `ci`, `perf`, `style`, and
+  `build` commits, classified commits by body lines, omitted the root commit
+  when no tag existed, and titled unreleased changes with the previous tag.
+- `tools/quality/check_shell.sh` failed whenever `shellcheck` was installed,
+  which blocked the pre-commit hook.
+- The task-pane README named a `/tasks` command; the command is `/task-pane`.
 
 ## 1.0.0 (2026-06-30)
 

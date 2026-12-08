@@ -17,5 +17,8 @@ check-markdown:
 check-shell:
     tools/quality/check_shell.sh
 
+check-mods:
+    node mods/ctx-filter/dev/rewrite.test.mjs
+
 install-hooks:
     hooks/install.sh

@@ -72,8 +72,8 @@ The change is ready to ship.
 - `release_workflow` — verify → ship → confirm post-release health
 
 **Tool used:**
-- `tools/release/changelog.sh` — generates the changelog entry from the merge
-  commit
+- `tools/release/changelog.sh` — generates the changelog entry from the
+  commits since the last tag
 
 ## 6. Respond — Incident Response Workflow
 
