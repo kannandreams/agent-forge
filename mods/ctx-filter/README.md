@@ -63,7 +63,7 @@ Builds, type checks, dependency installs and linters are in
 
 ## Install
 
-The mod is listed in the `agent-forge` marketplace.
+The mod is published in a Claude Code plugin marketplace on GitHub.
 
 For every project you open (user scope):
 
@@ -89,19 +89,19 @@ same and asks for the scope.
 To try it for one session without installing anything:
 
 ```bash
-claude --plugin-dir /path/to/agent-forge/mods/ctx-filter
+claude --plugin-dir /path/to/ctx-filter
 ```
 
 ### Use It Without the Marketplace
 
-The mod is a self-contained folder, `mods/ctx-filter/`. Copy the whole folder
+The mod is a self-contained folder, `ctx-filter/`. Copy the whole folder
 into a skills folder and Claude Code loads it, with no install command and no
 settings.
 
-1. Get the folder, from the repository ZIP on GitHub or with git:
+1. Get the folder from GitHub, as a ZIP or with git. It is under `mods/`:
 
    ```bash
-   git clone --depth 1 https://github.com/kannandreams/agent-forge /tmp/agent-forge
+   git clone --depth 1 https://github.com/kannandreams/agent-forge /tmp/ctx-filter-src
    ```
 
 2. Copy it to a skills folder. The folder name must be `ctx-filter`.
@@ -112,7 +112,7 @@ settings.
    | One project, shared through git | `<project>/.claude/skills/ctx-filter/` |
 
    ```bash
-   cp -R /tmp/agent-forge/mods/ctx-filter ~/.claude/skills/ctx-filter
+   cp -R /tmp/ctx-filter-src/mods/ctx-filter ~/.claude/skills/ctx-filter
    ```
 
    A project's folder loads once the workspace is trusted, from the trust
@@ -153,9 +153,9 @@ Windows).
 | --- | --- |
 | Full output for one command | Start it with `CTX_RAW=1`, e.g. `CTX_RAW=1 uv run pytest` |
 | Full output for everything, logs still kept | Set `CTX_FILTER_OFF=1` in the environment |
-| Switch it off in a project, keep it installed | `claude plugin disable ctx-filter@agent-forge --scope project`, or toggle it in `/plugin` |
-| Switch it back on | `claude plugin enable ctx-filter@agent-forge --scope project` |
-| Remove it | `claude plugin uninstall ctx-filter@agent-forge --scope project` |
+| Switch it off in a project, keep it installed | `claude plugin disable ctx-filter --scope project`, or toggle it in `/plugin` |
+| Switch it back on | `claude plugin enable ctx-filter --scope project` |
+| Remove it | `claude plugin uninstall ctx-filter --scope project` |
 
 Use the scope you installed with: `user`, `project` or `local`.
 
@@ -201,12 +201,12 @@ lines the two agree.
 ### Demo
 
 [`dev/demo/Makefile`](dev/demo/Makefile) is a fake test suite with long output.
-In a session with the mod loaded, ask Claude to run:
+In a session with the mod loaded, ask Claude to run, from the mod's folder:
 
 ```bash
-cd mods/ctx-filter/dev/demo && make test           # 2,000 lines, one failure
-cd mods/ctx-filter/dev/demo && make test FAIL=0    # 2,000 lines, all passing
-cd mods/ctx-filter/dev/demo && CTX_RAW=1 make test # unfiltered, for contrast
+cd dev/demo && make test           # 2,000 lines, one failure
+cd dev/demo && make test FAIL=0    # 2,000 lines, all passing
+cd dev/demo && CTX_RAW=1 make test # unfiltered, for contrast
 ```
 
 The first run opens the pane: about 2,000 lines of output become about 25
@@ -217,7 +217,7 @@ that Claude reads, with the failing assertion among them.
 Run from the repository:
 
 ```bash
-bash /path/to/agent-forge/mods/ctx-filter/bin/ctx-filter --stats
+bash /path/to/ctx-filter/bin/ctx-filter --stats
 ```
 
 It prints the number of runs, how many output lines there were, how many
@@ -253,11 +253,11 @@ Claude was shown, and the share kept out of its context.
 ## Develop
 
 ```bash
-node mods/ctx-filter/dev/rewrite.test.mjs   # tests for the command rules
-node mods/ctx-filter/dev/measure.test.mjs   # tests for reading summaries
-claude plugin validate mods/ctx-filter      # mod checks
-claude plugin test mods/ctx-filter          # pane tests against the engine
-claude --plugin-dir mods/ctx-filter         # a session with this copy loaded
+node dev/rewrite.test.mjs   # tests for the command rules
+node dev/measure.test.mjs   # tests for reading summaries
+claude plugin validate .    # mod checks
+claude plugin test .        # pane tests against the engine
+claude --plugin-dir .       # a session with this copy loaded
 ```
 
-Run both from the `agent-forge` root.
+Run these from the mod's folder.
