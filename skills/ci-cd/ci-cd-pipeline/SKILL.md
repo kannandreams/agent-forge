@@ -1,7 +1,7 @@
 ---
 name: ci-cd-pipeline
-version: 1.0.0
-description: Design and configure a CI/CD pipeline that builds, tests, and deploys software with minimal manual intervention.
+version: 1.1.0
+description: Design a CI/CD pipeline with build, test, and deploy stages, triggers, secrets handling, and a rollback path. Use when setting up GitHub Actions or another CI system, adding a deploy stage, or fixing a pipeline that is slow or unsafe.
 triggers:
   - "set up ci/cd"
   - "ci/cd pipeline"
@@ -9,21 +9,21 @@ triggers:
   - "deployment pipeline"
   - "automate build and deploy"
   - "configure CI"
-allowed-tools: [Read, Write]
+allowed-tools: [Read, Write, Bash]
 ---
 
 # CI/CD Pipeline Skill
 
 ## When to invoke this skill
 
-Design a CI/CD pipeline for a project — build, test, and deploy stages with
+Design a CI/CD pipeline for a project: build, test, and deploy stages with
 clear triggers, environment separation, and rollback paths. Use this when
 setting up automation for a new project, migrating an existing one, or adding
 a deploy stage to an existing pipeline.
 
-Do NOT use this for one-off deployment scripts or manual release checklists —
+Do NOT use this for one-off deployment scripts or manual release checklists.
 `release-management` handles that. Do NOT use this for infrastructure
-provisioning or environment setup — this skill covers the pipeline definition,
+provisioning or environment setup. This skill covers the pipeline definition,
 not the runtime infrastructure.
 
 ## Inputs
@@ -50,7 +50,7 @@ not the runtime infrastructure.
 
 - Each stage should have a clear pass/fail condition.
 - Separate environment-specific configuration from pipeline logic.
-- Never hard-code secrets in pipeline files — use the platform's secret store.
+- Never hard-code secrets in pipeline files: use the platform's secret store.
 - The pipeline fails fast on build or test failures before reaching deploy.
 - Include a rollback path in the deploy stage, not as an afterthought.
 - Keep the pipeline definition readable enough to review in one pass: clear
@@ -60,7 +60,7 @@ not the runtime infrastructure.
 
 1. Identify the project's build command, test command, and deploy target.
 2. Define the stage order: build → test → stage (optional) → deploy.
-3. Map branch triggers — which branches trigger which stages.
+3. Map branch triggers: which branches trigger which stages.
 4. Configure environment variables and secrets for each stage.
 5. Add the rollback mechanism and post-deploy health check.
 6. Write the pipeline file with inline comments for each stage.

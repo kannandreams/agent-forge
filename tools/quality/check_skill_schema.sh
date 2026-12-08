@@ -40,6 +40,19 @@ while IFS= read -r skill_file; do
     fi
   done
 
+  description_line="$(grep -m1 '^description:' "$skill_file" || true)"
+  description_value="${description_line#description: }"
+  if [[ "$description_value" != \"* && "$description_value" != \'* && "$description_value" == *": "* ]]; then
+    echo "$skill_file: unquoted description contains ': ', which is invalid YAML" >&2
+    status=1
+  fi
+
+  dir_name="$(basename "$(dirname "$skill_file")")"
+  if ! grep -Fxq "name: $dir_name" "$skill_file"; then
+    echo "$skill_file: frontmatter name does not match directory '$dir_name'" >&2
+    status=1
+  fi
+
   for section in "${required_sections[@]}"; do
     if ! grep -Fq "$section" "$skill_file"; then
       echo "$skill_file: missing required section '$section'" >&2

@@ -5,7 +5,7 @@ patterns.
 
 ## Tools
 
-- `scaffold.sh` — scaffold a new Python project following agent-forge
+- `scaffold.sh`: scaffold a new Python project following agent-forge
   packaging standards and `uv` conventions.
 
 ## Usage

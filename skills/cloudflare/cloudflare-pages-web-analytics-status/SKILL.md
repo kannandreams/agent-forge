@@ -1,7 +1,7 @@
 ---
 name: cloudflare-pages-web-analytics-status
-version: 1.0.0
-description: Interpret Cloudflare Pages and Web Analytics status output to decide whether deployment analytics are present, healthy, and actionable.
+version: 1.1.0
+description: Interpret Cloudflare Pages deployment and Web Analytics status output, and decide whether analytics are present, healthy, stale, or misconfigured. Use when given wrangler, API, GraphQL, or dashboard output about a Pages site's analytics, or when deciding whether an MCP server is needed to check it.
 triggers:
   - "cloudflare pages analytics"
   - "web analytics status"

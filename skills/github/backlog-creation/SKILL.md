@@ -1,7 +1,7 @@
 ---
 name: backlog-creation
-version: 1.0.0
-description: Turn a project goal, milestone, or feature idea into a simple backlog of actionable items.
+version: 1.1.0
+description: Turn a goal or feature idea into a short, ordered list of actionable backlog items with dependencies and open questions. Use when someone asks to plan work items or break an idea into tasks, and a full milestone plan would be too much.
 triggers:
   - "create a backlog"
   - "break this down into tasks"
@@ -20,8 +20,8 @@ actionable items. Use this when you want a planning step that produces work
 items without building a full milestone plan.
 
 Do NOT use this for a complete milestone with dates, ownership, and execution
-tracking — `project-milestone` handles that. Do NOT use this for breaking down
-a single GitHub issue into sub-tasks — `issue-breakdown` handles that.
+tracking. `project-milestone` handles that. Do NOT use this for breaking down
+a single GitHub issue into sub-tasks. `issue-breakdown` handles that.
 
 ## Inputs
 

@@ -1,7 +1,7 @@
 ---
 name: packaging-standards
-version: 1.0.0
-description: Define a practical packaging baseline for a Python project so that implementation work starts from a consistent structure.
+version: 1.1.0
+description: Define a Python project's packaging baseline, covering pyproject.toml, layout, dependency groups, and lockfile policy. Use when structuring a new Python package, reviewing an existing layout, or deciding between src and flat layouts.
 triggers:
   - "package this project"
   - "python packaging"
@@ -18,7 +18,7 @@ allowed-tools: [Read, Write]
 Define a practical packaging baseline for a Python project so that
 implementation work starts from a consistent structure.
 
-Do NOT use this for CI/CD pipeline setup or deployment configuration — this
+Do NOT use this for CI/CD pipeline setup or deployment configuration: this
 skill covers the source layout, packaging files, and dependency management
 rules only. For project initialization with `uv` specifically, see
 `uv-project-setup`.

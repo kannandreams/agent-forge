@@ -1,7 +1,7 @@
 ---
-name: security-review
-version: 1.0.0
-description: Review code, configuration, and infrastructure for security vulnerabilities, secrets exposure, and attack surfaces.
+name: appsec-review
+version: 1.1.0
+description: Review code, configuration, CI, and dependencies for exposed secrets, injection, broken authentication or authorization, and unsafe defaults. Use when a change touches auth, user input, secrets, or dependencies, or before a release that needs a security gate.
 triggers:
   - "security review"
   - "security audit"
@@ -9,21 +9,21 @@ triggers:
   - "secrets check"
   - "threat model"
   - "is this secure"
-allowed-tools: [Read, Grep, Glob]
+allowed-tools: [Read, Grep, Glob, Bash]
 ---
 
-# Security Review Skill
+# AppSec Review Skill
 
 ## When to invoke this skill
 
-Review a codebase or change for security issues — exposed secrets, injection
+Review a codebase or change for security issues: exposed secrets, injection
 vectors, insecure defaults, dependency vulnerabilities, and missing access
 controls. Use this before merging sensitive changes, when integrating a new
 third-party dependency, or as a pre-release gate.
 
-Do NOT use this for general code quality or style review — `code-review`
+Do NOT use this for general code quality or style review. `change-review`
 handles that. Do NOT use this for compliance audits (SOC 2, HIPAA) or
-penetration testing — those require specialized tooling and scope beyond
+penetration testing. Those require specialized tooling and scope beyond
 a code-level review.
 
 ## Inputs
@@ -52,7 +52,7 @@ a code-level review.
 - Distinguish between confirmed vulnerabilities and hardening suggestions.
 - Never log or echo secrets found during review.
 - Check configuration files, CI/CD pipeline configs, and documentation for
-  secrets — not just source code.
+  secrets, not just source code.
 - Treat third-party dependency changes as elevated risk.
 
 ## Example Workflow

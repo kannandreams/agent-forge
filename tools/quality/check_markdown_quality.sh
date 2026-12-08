@@ -48,6 +48,12 @@ while IFS= read -r file; do
     status=1
   fi
 
+  # reference-voice: no em dashes in repository prose.
+  if grep -q $'\xe2\x80\x94' "$file"; then
+    echo "$file: contains an em dash; see skills/writing/reference-voice/SKILL.md" >&2
+    status=1
+  fi
+
   links="$(grep -Eoh '\[[^]]+\]\([^)]+\)' "$file" || true)"
   while IFS= read -r link; do
     [[ -z "$link" ]] && continue

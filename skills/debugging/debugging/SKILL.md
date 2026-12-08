@@ -1,7 +1,7 @@
 ---
 name: debugging
-version: 1.0.0
-description: Systematic approach to debugging issues in development, staging, and production environments.
+version: 1.1.0
+description: Find and fix the root cause of a specific defect by reproducing it, narrowing it, and verifying the fix in the same context. Use when a test fails, a bug is reported, or code behaves differently from what is expected and the cause is unknown.
 triggers:
   - "debug this"
   - "why is this failing"
@@ -10,20 +10,20 @@ triggers:
   - "what's wrong with"
   - "investigate this bug"
   - "figure out why"
-allowed-tools: [Read, Grep, Glob, Bash]
+allowed-tools: [Read, Grep, Glob, Bash, Edit]
 ---
 
 # Debugging Skill
 
 ## When to invoke this skill
 
-Debug a specific issue — reproduce, isolate, identify root cause, fix, and
+Debug a specific issue: reproduce, isolate, identify root cause, fix, and
 verify. Use this when a bug is reported, a test is failing, a deployment
 is behaving unexpectedly, or a user reports incorrect behavior.
 
-Do NOT use this for incident response triage and stabilization —
+Do NOT use this for incident response triage and stabilization.
 `incident-response` handles the broader operational response. Do NOT use this
-for writing tests or defining test strategy — `test-strategy` handles that.
+for writing tests or defining test strategy. `test-strategy` handles that.
 This skill is for the focused act of finding and fixing a specific defect.
 
 ## Inputs
@@ -45,12 +45,12 @@ This skill is for the focused act of finding and fixing a specific defect.
 
 ## Rules
 
-- Reproduce before hypothesizing — if reproduction is impossible, document
+- Reproduce before hypothesizing: if reproduction is impossible, document
   exactly what was tried.
 - Narrow the problem space before forming theories: isolate the failing
   component, request, or state transition.
-- Read error messages completely — do not skim stack traces or log lines.
-- Check recent changes first — most regressions come from the last deploy.
+- Read error messages completely: do not skim stack traces or log lines.
+- Check recent changes first: most regressions come from the last deploy.
 - Verify the fix in the same context where the bug was found.
 - Do not ship a fix without confirming the original symptom is gone.
 
@@ -58,12 +58,12 @@ This skill is for the focused act of finding and fixing a specific defect.
 
 1. Read the symptom description and any error output thoroughly.
 2. Attempt to reproduce the issue in the reported environment.
-3. If reproducible, narrow the scope — isolate the failing function, endpoint,
+3. If reproducible, narrow the scope: isolate the failing function, endpoint,
    or component.
 4. Inspect the relevant code path, error handling, and state changes.
 5. Form a hypothesis and test it with a minimal reproduction or targeted log.
 6. Apply the fix and verify the original symptom no longer occurs.
-7. Check for regressions — could this fix break anything else?
+7. Check for regressions: could this fix break anything else?
 8. Document the root cause and any prevention steps.
 
 ## Debugging Heuristics
@@ -71,10 +71,10 @@ This skill is for the focused act of finding and fixing a specific defect.
 | Situation | First Check |
 |-----------|------------|
 | "It was working and now it's not" | Recent commits, deploys, or config changes |
-| Null reference or undefined | Missing null guard — trace the data source |
-| Wrong output, no error | Logic error — compare expected vs actual data flow |
+| Null reference or undefined | Missing null guard: trace the data source |
+| Wrong output, no error | Logic error: compare expected vs actual data flow |
 | Timeout or hang | Blocking I/O, infinite loop, deadlock |
-| Works locally, fails in prod | Environment difference — config, secrets, version |
+| Works locally, fails in prod | Environment difference: config, secrets, version |
 | Intermittent failure | Race condition, resource exhaustion, flaky test |
 
 ## Acceptance Criteria

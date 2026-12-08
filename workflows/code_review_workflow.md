@@ -6,7 +6,7 @@ Review a proposed change using reusable review criteria and a consistent output 
 
 ## Sequence
 
-1. Use the code review skill to assess the change against correctness and risk.
+1. Use the change-review skill to assess the change against correctness and risk.
 2. Use the test strategy skill if the change alters behavior or carries meaningful risk.
 3. Capture findings in severity order.
 4. Separate blocking issues from optional improvements.

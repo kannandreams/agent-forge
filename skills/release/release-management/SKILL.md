@@ -1,14 +1,14 @@
 ---
 name: release-management
-version: 1.1.0
-description: Plan and coordinate a software release with enough structure to reduce avoidable release risk.
+version: 1.2.0
+description: Plan and run a software release, covering scope, validation, release notes, rollback, and an explicit go-ahead before tagging or publishing. Use when preparing, cutting, tagging, or publishing a version.
 triggers:
   - "plan a release"
   - "release checklist"
   - "ship this version"
   - "prepare release"
   - "cut a release"
-allowed-tools: [Read, Write]
+allowed-tools: [Read, Write, Bash]
 ---
 
 # Release Management Skill
@@ -18,7 +18,7 @@ allowed-tools: [Read, Write]
 Plan and coordinate a software release with enough structure to reduce
 avoidable release risk.
 
-Do NOT use this for ongoing deployment automation or CI pipeline setup — this
+Do NOT use this for ongoing deployment automation or CI pipeline setup: this
 skill is about the human planning and coordination around a specific release
 event: what goes in, what gets validated, and how to roll back.
 
