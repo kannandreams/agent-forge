@@ -4,6 +4,16 @@
 
 ### Added
 
+- ctx-filter 0.2.0: a `/ctx-filter` savings pane comparing each filtered run's
+  full output with what Claude read, in lines and estimated tokens, with the
+  first lines of each and a session total in the status line. Includes a demo
+  test suite in `mods/ctx-filter/dev/demo/` and engine tests for the pane.
+- ctx-filter skipped any command containing the text `ctx-filter`, so a test
+  run under a path such as `mods/ctx-filter/` was never filtered. It now skips
+  only commands it has already wrapped.
+- ctx-filter's repeat rule showed the first and last 200 lines when a failure
+  repeated, which hid a failure in the middle of the output. It now shows the
+  error lines with 25 lines before and 15 after, up to 400 lines.
 - `postmortem` skill, which `incident-response` hands off to, and a step for it
   in `incident_response_workflow`.
 - `architecture-decision-record` skill and `templates/adr_template.md`.

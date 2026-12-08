@@ -58,6 +58,15 @@ function scriptPath() {
   return 'ctx-filter' // fall back to PATH
 }
 
+// Returns the original command inside a command rewrite() built, or null when
+// the command is not one. A permission check can send the wrapped command back
+// as is; the savings pane still measures it.
+export function unwrap(command) {
+  if (typeof command !== 'string') return null
+  const m = command.match(/^if __ctx_log=[^\n]*\n[\s\S]*\nelse\n([\s\S]*)\nfi$/)
+  return m ? m[1] : null
+}
+
 // Returns the rewritten command, or null to leave the command alone.
 export function rewrite(command, opts = {}) {
   if (typeof command !== 'string') return null
@@ -65,7 +74,7 @@ export function rewrite(command, opts = {}) {
   if (!cmd) return null
   if (opts.background) return null                    // run_in_background: output is read later
   if (/^CTX_RAW=1(\s|$)/.test(cmd)) return null       // escape hatch: full output
-  if (cmd.includes('ctx-filter')) return null         // already wrapped
+  if (cmd.includes('__ctx_log=')) return null        // already wrapped (a path may say ctx-filter)
   if (/(^|[^|])\|([^|]|$)/.test(cmd)) return null     // already piped (| head, | grep ...)
   if (/(^|[^0-9&>])>[^&]/.test(cmd.replace(/2>&1/g, ''))) return null // already redirected to a file
   if (NEVER.some((re) => re.test(cmd))) return null

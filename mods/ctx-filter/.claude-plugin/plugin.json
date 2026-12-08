@@ -1,6 +1,8 @@
 {
   "name": "ctx-filter",
-  "version": "0.1.0",
-  "description": "Runs noisy Bash commands (tests first) through a filter: Claude reads a short summary with the error lines, and the full output is saved to a log it can open.",
-  "author": { "name": "Kannan Kalidasan" }
+  "version": "0.2.0",
+  "description": "Runs noisy Bash commands (tests first) through a filter: Claude reads a short summary with the error lines, the full output is saved to a log it can open, and /ctx-filter shows how much context each run saved.",
+  "author": { "name": "Kannan Kalidasan" },
+  "license": "MIT",
+  "types": "./types/index.d.ts"
 }

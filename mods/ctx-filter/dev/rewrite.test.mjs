@@ -1,6 +1,6 @@
 // Unit tests for the command rules. Run: node dev/rewrite.test.mjs
 import assert from 'node:assert/strict'
-import { rewrite } from '../hooks/rewrite.js'
+import { rewrite, unwrap } from '../hooks/rewrite.js'
 
 const wrapped = (c, o) => rewrite(c, { bin: '/p/ctx-filter', ...o }) !== null
 let n = 0
@@ -21,6 +21,15 @@ yes('./gradlew :core:test')
 yes('mvn -q verify')
 yes('make test')
 yes('pytest 2>&1')
+yes('cd mods/ctx-filter/dev/demo && make test') // a path naming the mod is not a wrapper
+
+// Already wrapped
+no(rewrite('pytest', { bin: '/p/ctx-filter' }))
+
+// unwrap recovers the original command, multi-line ones included
+assert.equal(unwrap(rewrite('cd api && pytest -x', { bin: '/p/ctx-filter' })), 'cd api && pytest -x'); n++
+assert.equal(unwrap(rewrite('pytest \\\n  -x', { bin: '/p/ctx-filter' })), 'pytest \\\n  -x'); n++
+assert.equal(unwrap('pytest'), null); n++
 
 // Not on the list
 no('ls -la')

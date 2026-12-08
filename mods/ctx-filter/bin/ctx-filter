@@ -18,7 +18,8 @@
 #   CTX_FILTER_SMALL=60        output at or below this many lines is shown in full
 #   CTX_FILTER_MAX=80          most lines shown from the error scan
 #   CTX_FILTER_TAIL=20         last lines of the output always shown on failure
-#   CTX_FILTER_REPEAT_MAX=400  most lines shown when the same failure repeats
+#   CTX_FILTER_REPEAT_MAX=400  most lines shown when the same failure repeats:
+#                              error lines with 25 lines before and 15 after
 #   CTX_FILTER_KEEP_DAYS=7     logs older than this are deleted
 #   CTX_FILTER_OFF=1           show full output (filter still logs)
 #   CTX_FILTER_LOG_DIR=...     where logs go (default <repo>/.claude/logs/ctx-filter)
@@ -96,6 +97,28 @@ record_stats() { # code total shown mode
   printf '%s\t%s\t%s\t%s\t%s\n' "$(date +%s)" "$1" "$2" "$3" "$4" >>"$LOGDIR/stats.tsv" 2>/dev/null
 }
 
+# Prints the lines of a log worth reading: the first 3, the last TAIL, and
+# each error line with BEFORE lines above it and AFTER below, up to MAX picked
+# lines. Hidden runs of lines are marked.
+pick() { # hits log total before after max
+  awk -v total="$3" -v before="$4" -v after="$5" -v max="$6" -v tail="$TAIL" -v head=3 -v passre="$PASS_AWK" '
+    NR == FNR { for (i = $1 - before; i <= $1 + after; i++) want[i] = 1; next }
+    {
+      n = FNR
+      keep = (n <= head) || (n > total - tail)
+      # In the tail, drop success lines (e.g. "test_x PASSED") unless they
+      # are the last 3 lines, where the runner prints its own summary.
+      if (keep && n > head && n <= total - 3 && !(n in want) && tolower($0) ~ passre) keep = 0
+      if (!keep && (n in want) && picked < max) { keep = 1; picked++ }
+      if (keep) {
+        if (last && n > last + 1) print "  ... (" (n - last - 1) " lines hidden) ..."
+        print $0
+        last = n
+      }
+    }
+  ' "$1" "$2"
+}
+
 summarize() {
   local log="$1" code="$2" cmd="$3"
   if [ ! -f "$log" ]; then
@@ -135,25 +158,9 @@ summarize() {
     | sed -n 's/^\([0-9][0-9]*\):.*/\1/p' >"$hits"
 
   shown="$LOGDIR/.shown.$$"
-  awk -v total="$total" -v max="$MAX" -v tail="$TAIL" -v head=3 -v passre="$PASS_AWK" '
-    # First file: error line numbers. Keep 3 lines before each (the cause is
-    # often just above the error) and 2 after.
-    NR == FNR { for (i = $1 - 3; i <= $1 + 2; i++) want[i] = 1; next }
-    {
-      n = FNR
-      keep = (n <= head) || (n > total - tail)
-      # In the tail, drop success lines (e.g. "test_x PASSED") unless they
-      # are the last 3 lines, where the runner prints its own summary.
-      if (keep && n > head && n <= total - 3 && !(n in want) && tolower($0) ~ passre) keep = 0
-      if (!keep && (n in want) && picked < max) { keep = 1; picked++ }
-      if (keep) {
-        if (last && n > last + 1) print "  ... (" (n - last - 1) " lines hidden) ..."
-        print $0
-        last = n
-      }
-    }
-  ' "$hits" "$log" >"$shown"
-  rm -f "$hits"
+  # Short summary: 3 lines before each error line (the cause is often just
+  # above it) and 2 after.
+  pick "$hits" "$log" "$total" 3 2 "$MAX" >"$shown"
 
   # Circuit breaker: if this command failed with the same summary last time,
   # the summary is probably missing the cause. Show much more this time.
@@ -165,22 +172,31 @@ summarize() {
   { grep -v "^$key " "$state" 2>/dev/null; echo "$key $sig"; } >"$state.tmp" && mv "$state.tmp" "$state"
 
   if [ -n "$prev" ] && [ "$prev" = "$sig" ]; then
-    local half=$(( REPEAT_MAX / 2 ))
-    echo "ctx-filter: exit $code. This failure looks the same as the previous run of this command,"
-    echo "so the short summary may be missing the cause. Showing up to $REPEAT_MAX of $total lines."
-    echo "Full log: $log"
-    echo "---"
+    local wide="$LOGDIR/.wide.$$" n_wide
     if [ "$total" -le "$REPEAT_MAX" ]; then
-      cat "$log"
+      cat "$log" >"$wide"
+    elif [ -s "$hits" ]; then
+      # Wider context around the same error lines: the cause is usually
+      # further above the error than the short summary showed.
+      pick "$hits" "$log" "$total" 25 15 "$REPEAT_MAX" >"$wide"
     else
-      head -n "$half" "$log"
-      echo "  ... ($(( total - REPEAT_MAX )) lines hidden; read the full log) ..."
-      tail -n "$half" "$log"
+      # No error lines to centre on: the start and the end of the output.
+      local half=$(( REPEAT_MAX / 2 ))
+      { head -n "$half" "$log"
+        echo "  ... ($(( total - REPEAT_MAX )) lines hidden; read the full log) ..."
+        tail -n "$half" "$log"; } >"$wide"
     fi
-    record_stats "$code" "$total" "$(( total < REPEAT_MAX ? total : REPEAT_MAX ))" repeat
-    rm -f "$shown"
+    n_wide=$(grep -c -v '^  \.\.\. (' "$wide")
+    echo "ctx-filter: exit $code. This failure looks the same as the previous run of this command,"
+    echo "so the short summary may be missing the cause. Showing $n_wide of $total lines,"
+    echo "with more context around each error line. Full log: $log"
+    echo "---"
+    cat "$wide"
+    record_stats "$code" "$total" "$n_wide" repeat
+    rm -f "$shown" "$wide" "$hits"
     exit "$code"
   fi
+  rm -f "$hits"
 
   local n_shown
   n_shown=$(grep -c -v '^  \.\.\. (' "$shown")
