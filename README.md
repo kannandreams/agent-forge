@@ -10,9 +10,23 @@ decisions, paths, and state stay in the project that uses them.
 ## Skills
 
 Each skill is a standalone capability with its own inputs, outputs, rules, and
-acceptance criteria.
+acceptance criteria. A `cases.md` beside each skill holds prompts to replay to
+check that it loads at the right time and changes what the agent does.
+
+### Agents
+
+- [agent-handoff](skills/agents/agent-handoff/SKILL.md): brief a subagent,
+  another agent, or a later session so it can continue without the original
+  context.
+- [llm-eval-design](skills/agents/llm-eval-design/SKILL.md): design an
+  evaluation that shows whether a prompt, model, or skill change helped.
+- [mcp-tool-design](skills/agents/mcp-tool-design/SKILL.md): design MCP or
+  agent tools that a model chooses and calls correctly.
 
 ### Architecture
+
+- [architecture-decision-record](skills/architecture/architecture-decision-record/SKILL.md):
+  record one costly-to-reverse decision with its options and consequences.
 
 - [artifact-driven-integration](skills/architecture/artifact-driven-integration/SKILL.md):
   integrate through stable artifacts instead of internal runtime behavior.
@@ -55,6 +69,8 @@ acceptance criteria.
 
 - [incident-response](skills/incident/incident-response/SKILL.md): handle a
   production incident from detection through follow-up.
+- [postmortem](skills/incident/postmortem/SKILL.md): write a blameless review
+  of a resolved incident with owned action items.
 
 ### Meta
 

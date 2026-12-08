@@ -47,6 +47,24 @@ The output is acceptable when it:
 - <a check a reviewer can answer yes or no>
 ```
 
+## Replay Cases
+
+Every skill has a `cases.md` beside its `SKILL.md`: three prompts that should
+load the skill, each with one behaviour a rule requires, and one prompt that
+belongs to the nearest neighbour.
+
+```markdown
+# <skill-name> Replay Cases
+
+Replay each prompt in a fresh agent session with this skill installed, and
+compare what happens with the expected result.
+
+| Prompt | Expected |
+| --- | --- |
+| "<realistic request>" | Loads `<skill-name>`. <behaviour a rule requires> |
+| "<request for the neighbour>" | Loads `<neighbour>`, not `<skill-name>`. |
+```
+
 ## Field Notes
 
 - `description` is what an agent reads when deciding whether to load the

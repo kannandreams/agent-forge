@@ -9,5 +9,8 @@ Add content here only when it defines a stable coordination contract, such as:
 - context assembly rules
 - escalation rules
 
+The handoff format is defined in
+[agent-handoff](../skills/agents/agent-handoff/SKILL.md).
+
 Do not put project-specific instructions here. Keep local agent behavior in the
 consuming repository.

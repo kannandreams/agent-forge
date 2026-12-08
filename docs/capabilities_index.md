@@ -42,6 +42,7 @@
 ## Operations
 
 - `skills/incident/incident-response/SKILL.md`
+- `skills/incident/postmortem/SKILL.md`
 - `skills/debugging/debugging/SKILL.md`
 - `workflows/incident_response_workflow.md`
 
@@ -49,8 +50,16 @@
 
 - `skills/cloudflare/cloudflare-pages-web-analytics-status/SKILL.md`
 
+## Agents
+
+- `skills/agents/agent-handoff/SKILL.md`
+- `skills/agents/llm-eval-design/SKILL.md`
+- `skills/agents/mcp-tool-design/SKILL.md`
+
 ## Architecture
 
+- `skills/architecture/architecture-decision-record/SKILL.md`
+- `templates/adr_template.md`
 - `skills/architecture/service-design/SKILL.md`
 - `skills/architecture/cli-first-tool-design/SKILL.md`
 - `skills/architecture/artifact-driven-integration/SKILL.md`

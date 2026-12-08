@@ -4,6 +4,13 @@
 
 ### Added
 
+- `postmortem` skill, which `incident-response` hands off to, and a step for it
+  in `incident_response_workflow`.
+- `architecture-decision-record` skill and `templates/adr_template.md`.
+- `agents` domain: `agent-handoff`, `llm-eval-design`, and `mcp-tool-design`.
+- A `cases.md` of replay cases beside every skill: three prompts that should
+  load it and one that belongs to its nearest neighbour.
+  `check_skill_schema.sh` now requires one.
 - `skill-authoring` skill and `templates/skill_template.md` for writing skills
   that trigger on their `description` and encode non-obvious rules.
 - `commit-conventions` skill, promoted from the commit type notes in
