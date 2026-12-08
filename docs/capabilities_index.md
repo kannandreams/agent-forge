@@ -83,4 +83,5 @@ For release tasks, use `skills/release/release-management/SKILL.md` and `workflo
 ## Claude Code Mods
 
 - `mods/task-pane/`
+- `mods/ctx-filter/`
 - `.claude-plugin/marketplace.json`

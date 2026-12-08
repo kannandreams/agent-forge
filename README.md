@@ -96,8 +96,12 @@ plugin marketplace for them.
 
 - [task-pane](mods/task-pane/README.md): a pane beside the chat that shows the
   agent's task list and ticks items off as they complete.
+- [ctx-filter](mods/ctx-filter/README.md): keeps noisy test output out of
+  Claude's context. Claude reads a short summary with the error lines; the full
+  output is saved to a log it can open.
 
-Install a mod at the prompt of a Claude Code session:
+Install a mod at the prompt of a Claude Code session, replacing `task-pane`
+with the mod's name:
 
 ```text
 /plugin install task-pane --marketplace kannandreams/agent-forge
@@ -108,6 +112,9 @@ Or from a shell:
 ```bash
 claude plugin install task-pane --marketplace kannandreams/agent-forge
 ```
+
+Add `--scope project` to install a mod for one project only. Each mod's README
+covers its setup and how to turn it off.
 
 ## Other Capabilities
 
