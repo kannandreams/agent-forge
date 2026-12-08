@@ -42,6 +42,8 @@ acceptance criteria.
   feature idea into an actionable backlog.
 - [code-review](skills/github/code-review/SKILL.md): review a change for
   correctness, clarity, maintainability, and risk.
+- [commit-conventions](skills/github/commit-conventions/SKILL.md): write a
+  Conventional Commit message whose type matches the change.
 - [issue-breakdown](skills/github/issue-breakdown/SKILL.md): split an issue into
   tasks with dependencies and implementation notes.
 - [project-milestone](skills/github/project-milestone/SKILL.md): structure a
@@ -53,6 +55,12 @@ acceptance criteria.
 
 - [incident-response](skills/incident/incident-response/SKILL.md): handle a
   production incident from detection through follow-up.
+
+### Meta
+
+- [skill-authoring](skills/meta/skill-authoring/SKILL.md): write or revise a
+  skill so it loads at the right time and changes what the agent does. Start
+  from the [skill template](templates/skill_template.md).
 
 ### Python
 

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Generate a changelog from git tags and merge commits on the default branch.
-# Uses the release-management skill output patterns for structured release notes.
+# Follows the release-management skill output patterns for structured release notes.
 #
 # Usage: ./changelog.sh [--since <tag>] [--until <tag>] [--format markdown|plain]
 # Default: generates changelog since the last semantic version tag.
@@ -90,26 +90,34 @@ if [[ "$FORMAT" != "markdown" && "$FORMAT" != "plain" ]]; then
   exit 1
 fi
 
-# Auto-detect since tag if not specified
+# Auto-detect since tag if not specified. With no tag at all, take the whole
+# history up to UNTIL, root commit included.
 if [[ -z "$SINCE" ]]; then
-  SINCE=$(git describe --tags --abbrev=0 --match "${PREFIX}*" 2>/dev/null || echo "")
-  if [[ -z "$SINCE" ]]; then
-    SINCE=$(git rev-list --max-parents=0 HEAD)
-  fi
+  SINCE=$(git describe --tags --abbrev=0 --match "${PREFIX}*" "${UNTIL}^" 2>/dev/null || echo "")
 fi
 
-RANGE="${SINCE}..${UNTIL}"
+if [[ -n "$SINCE" ]]; then
+  RANGE="${SINCE}..${UNTIL}"
+else
+  RANGE="$UNTIL"
+fi
 
-# Collect changes grouped by type
-FEATURES=$(git log "$RANGE" --no-merges --pretty=format:"%s" --grep="^feat" 2>/dev/null || echo "")
-FIXES=$(git log "$RANGE" --no-merges --pretty=format:"%s" --grep="^fix" 2>/dev/null || echo "")
-CHORES=$(git log "$RANGE" --no-merges --pretty=format:"%s" --grep="^chore" 2>/dev/null || echo "")
-DOCS=$(git log "$RANGE" --no-merges --pretty=format:"%s" --grep="^docs" 2>/dev/null || echo "")
-REFS=$(git log "$RANGE" --no-merges --pretty=format:"%s" --grep="^refactor" 2>/dev/null || echo "")
-OTHER=$(git log "$RANGE" --no-merges --pretty=format:"%s" | grep -v "^feat\|^fix\|^chore\|^docs\|^refactor\|^test\|^ci\|^style\|^perf" 2>/dev/null || echo "")
+# Classify by subject line only. git log --grep would also match body lines.
+SUBJECTS=$(git log "$RANGE" --no-merges --pretty=format:"%s")
 
-# Get version info
-CURRENT_TAG=$(git describe --tags --abbrev=0 --match "${PREFIX}*" 2>/dev/null || echo "unreleased")
+by_type() {
+  grep -E "^($1)(\([^)]*\))?!?:" <<< "$SUBJECTS" || true
+}
+
+FEATURES=$(by_type "feat")
+FIXES=$(by_type "fix")
+REFS=$(by_type "refactor|perf")
+DOCS=$(by_type "docs")
+CHORES=$(by_type "chore|test|ci|build|style")
+OTHER=$(grep -Ev "^(feat|fix|refactor|perf|docs|chore|test|ci|build|style)(\([^)]*\))?!?:" <<< "$SUBJECTS" | grep -v '^$' || true)
+
+# Name the section after UNTIL only when UNTIL is itself a version tag.
+CURRENT_TAG=$(git describe --tags --exact-match --match "${PREFIX}*" "$UNTIL" 2>/dev/null || echo "Unreleased")
 DATE=$(date +%Y-%m-%d)
 
 emit_markdown() {
@@ -120,37 +128,37 @@ emit_markdown() {
 
     if [[ -n "$FEATURES" ]]; then
       echo "### Features"
-      echo "$FEATURES" | sed -E 's/^feat(\([^)]*\))?!?:[[:space:]]*/- /'
+      echo "$FEATURES" | sed -E 's/^[a-z]+(\([^)]*\))?!?:[[:space:]]*/- /'
       echo ""
     fi
 
     if [[ -n "$FIXES" ]]; then
       echo "### Fixes"
-      echo "$FIXES" | sed -E 's/^fix(\([^)]*\))?!?:[[:space:]]*/- /'
+      echo "$FIXES" | sed -E 's/^[a-z]+(\([^)]*\))?!?:[[:space:]]*/- /'
       echo ""
     fi
 
     if [[ -n "$REFS" ]]; then
-      echo "### Refactoring"
-      echo "$REFS" | sed -E 's/^refactor(\([^)]*\))?!?:[[:space:]]*/- /'
+      echo "### Refactoring and Performance"
+      echo "$REFS" | sed -E 's/^[a-z]+(\([^)]*\))?!?:[[:space:]]*/- /'
       echo ""
     fi
 
     if [[ -n "$DOCS" ]]; then
       echo "### Documentation"
-      echo "$DOCS" | sed -E 's/^docs(\([^)]*\))?!?:[[:space:]]*/- /'
+      echo "$DOCS" | sed -E 's/^[a-z]+(\([^)]*\))?!?:[[:space:]]*/- /'
       echo ""
     fi
 
     if [[ -n "$CHORES" ]]; then
       echo "### Maintenance"
-      echo "$CHORES" | sed -E 's/^chore(\([^)]*\))?!?:[[:space:]]*/- /'
+      echo "$CHORES" | sed -E 's/^[a-z]+(\([^)]*\))?!?:[[:space:]]*/- /'
       echo ""
     fi
 
     if [[ -n "$OTHER" ]]; then
       echo "### Other Changes"
-      echo "$OTHER" | sed 's/^/- /'
+      while IFS= read -r line; do echo "- $line"; done <<< "$OTHER"
       echo ""
     fi
 
@@ -164,37 +172,37 @@ emit_plain() {
 
     if [[ -n "$FEATURES" ]]; then
       echo "Features:"
-      echo "$FEATURES" | sed -E 's/^feat(\([^)]*\))?!?:[[:space:]]*/  - /'
+      echo "$FEATURES" | sed -E 's/^[a-z]+(\([^)]*\))?!?:[[:space:]]*/  - /'
       echo ""
     fi
 
     if [[ -n "$FIXES" ]]; then
       echo "Fixes:"
-      echo "$FIXES" | sed -E 's/^fix(\([^)]*\))?!?:[[:space:]]*/  - /'
+      echo "$FIXES" | sed -E 's/^[a-z]+(\([^)]*\))?!?:[[:space:]]*/  - /'
       echo ""
     fi
 
     if [[ -n "$REFS" ]]; then
-      echo "Refactoring:"
-      echo "$REFS" | sed -E 's/^refactor(\([^)]*\))?!?:[[:space:]]*/  - /'
+      echo "Refactoring and Performance:"
+      echo "$REFS" | sed -E 's/^[a-z]+(\([^)]*\))?!?:[[:space:]]*/  - /'
       echo ""
     fi
 
     if [[ -n "$DOCS" ]]; then
       echo "Documentation:"
-      echo "$DOCS" | sed -E 's/^docs(\([^)]*\))?!?:[[:space:]]*/  - /'
+      echo "$DOCS" | sed -E 's/^[a-z]+(\([^)]*\))?!?:[[:space:]]*/  - /'
       echo ""
     fi
 
     if [[ -n "$CHORES" ]]; then
       echo "Maintenance:"
-      echo "$CHORES" | sed -E 's/^chore(\([^)]*\))?!?:[[:space:]]*/  - /'
+      echo "$CHORES" | sed -E 's/^[a-z]+(\([^)]*\))?!?:[[:space:]]*/  - /'
       echo ""
     fi
 
     if [[ -n "$OTHER" ]]; then
       echo "Other Changes:"
-      echo "$OTHER" | sed 's/^/  - /'
+      while IFS= read -r line; do echo "  - $line"; done <<< "$OTHER"
       echo ""
     fi
 

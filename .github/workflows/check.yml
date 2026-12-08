@@ -1,0 +1,22 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      # shellcheck is preinstalled on ubuntu-latest, so the optional lint runs.
+      - name: Repository checks
+        run: tools/quality/check_all.sh
+
+      - name: ctx-filter command rules
+        run: node mods/ctx-filter/dev/rewrite.test.mjs

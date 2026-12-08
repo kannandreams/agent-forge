@@ -128,12 +128,11 @@ create_dir "$PROJECT_NAME"
 create_dir "$PROJECT_NAME/tests"
 
 if [[ "$LAYOUT" == "src" ]]; then
-  create_dir "$PROJECT_NAME/src/$PACKAGE_NAME"
   MODULE_PATH="src/$PACKAGE_NAME"
 else
   MODULE_PATH="$PACKAGE_NAME"
-  create_dir "$PROJECT_NAME/$PACKAGE_NAME"
 fi
+create_dir "$PROJECT_NAME/$MODULE_PATH"
 
 # .python-version
 create_file "$PROJECT_NAME/.python-version" "$PYTHON_VERSION"
@@ -146,9 +145,11 @@ version = "0.1.0"
 description = ""
 readme = "README.md"
 requires-python = ">=$(echo "$PYTHON_VERSION" | cut -d. -f1-2)"
+license = "$LICENSE"
 dependencies = []
 
-[project.optional-dependencies]
+# uv sync installs the dev group by default; optional-dependencies would not be.
+[dependency-groups]
 dev = [
     "pytest>=8",
 ]
@@ -177,7 +178,7 @@ build/
 GIEOF
 create_file "$PROJECT_NAME/.gitignore" "$GITIGNORE"
 
-# tests/conftest.py (empty)
+# tests package marker
 create_file "$PROJECT_NAME/tests/__init__.py" ""
 
 # test file
@@ -189,17 +190,12 @@ TESTEOF
 create_file "$PROJECT_NAME/tests/test_bootstrap.py" "$TESTFILE"
 
 # Module init
-if [[ "$LAYOUT" == "src" ]]; then
-  create_file "$PROJECT_NAME/src/$PACKAGE_NAME/__init__.py" "__version__ = \"0.1.0\""
-else
-  create_file "$PROJECT_NAME/$PACKAGE_NAME/__init__.py" "__version__ = \"0.1.0\""
-fi
+create_file "$PROJECT_NAME/$MODULE_PATH/__init__.py" "__version__ = \"0.1.0\""
 
 echo ""
 echo "Done. Run these commands to finish:"
 echo ""
 echo "  cd $PROJECT_NAME"
-echo "  uv venv"
 echo "  uv sync"
 echo "  uv run pytest"
 echo ""
